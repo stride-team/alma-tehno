@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/data/site";
+import { isPreview, site } from "@/data/site";
 
 export default function robots(): MetadataRoute.Robots {
+  if (isPreview) return { rules: { userAgent: "*", disallow: "/" } };
   return {
     rules: [
       {

@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { SearchOverlay } from "@/components/layout/SearchOverlay";
 import { Toaster } from "@/components/layout/Toaster";
-import { site } from "@/data/site";
+import { isPreview, site } from "@/data/site";
 import { stores } from "@/data/stores";
 
 const manrope = Manrope({ subsets: ["latin", "cyrillic"], variable: "--font-manrope", display: "swap", weight: ["500", "600", "700", "800"] });
@@ -58,6 +58,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" className={`${manrope.variable} ${inter.variable}`}>
       <body className="min-h-dvh">
+        {isPreview && (
+          <div className="bg-carbon px-4 py-2 text-center text-sm text-white">
+            Демо-каталог. Цены, наличие и условия приведены для примера. Заказы не принимаются.
+          </div>
+        )}
         <Header />
         <main id="main" className="min-h-[60vh]">
           {children}

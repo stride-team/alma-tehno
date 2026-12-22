@@ -1,3 +1,4 @@
+import { isPreview } from "@/data/site";
 import { NextResponse } from "next/server";
 import { orderSchema, orderText } from "@/lib/order";
 
@@ -7,6 +8,9 @@ import { orderSchema, orderText } from "@/lib/order";
  * онлайн-оплата или CRM.
  */
 export async function POST(req: Request) {
+  if (isPreview) return NextResponse.json(
+    { ok: false, error: "В демоверсии заказы не принимаются" }, { status: 503 }
+  );
   let body: unknown;
   try {
     body = await req.json();
@@ -35,5 +39,8 @@ export async function POST(req: Request) {
       delivered = false;
     }
   }
+  if (!delivered) return NextResponse.json(
+    { ok: false, error: "Заказ не отправлен. Попробуйте отправить его через WhatsApp." }, { status: 503 }
+  );
   return NextResponse.json({ ok: true, id, delivered });
 }

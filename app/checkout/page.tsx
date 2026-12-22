@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { isPreview } from "@/data/site";
 import { CheckoutForm } from "@/components/checkout/CheckoutForm";
 
 export const metadata: Metadata = {
@@ -20,7 +21,12 @@ export default function CheckoutPage() {
           ]}
         />
       </div>
-      <CheckoutForm />
+      {isPreview ? (
+        <div className="container-x py-12">
+          <h1 className="text-3xl font-bold">Оформление заказа</h1>
+          <p className="mt-4">Это демонстрационная версия. Здесь нельзя отправить заказ или оставить контактные данные.</p>
+        </div>
+      ) : <CheckoutForm />}
     </div>
   );
 }

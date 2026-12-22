@@ -3,7 +3,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { formatPhone, phoneRe } from "@/lib/order";
-import { site, waLink } from "@/data/site";
+import { isPreview, site, waLink } from "@/data/site";
 import { WhatsAppIcon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 
@@ -75,6 +75,8 @@ export function LeadForm({
   );
   const label = cn("mb-2 block text-[13px] font-semibold", dark ? "text-white/80" : "text-graphite");
   const err = "mt-1.5 text-[13px] font-medium text-red";
+
+  if (isPreview) return null;
 
   return (
     <form
