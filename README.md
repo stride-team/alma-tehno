@@ -47,16 +47,14 @@ npm run lint
 
 1. Создайте бота у @BotFather, получите токен.
 2. Напишите боту (или добавьте его в группу менеджеров) и узнайте `chat_id` (например, через `https://api.telegram.org/bot<TOKEN>/getUpdates`).
-3. Задайте `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID` (см. `.env.example`) локально в `.env.local` и в настройках Vercel.
+3. Задайте `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID` (см. `.env.example`) локально в `.env.local` и добавьте их в секреты GitHub Actions для рабочего сайта.
 
 Без Telegram заказ всегда можно отправить кнопкой «Оформить через WhatsApp» (корзина передаётся текстом).
 Место под онлайн-оплату заложено: `paymentMethods` в `lib/order.ts` (метод `online`, сейчас выключен) и обработчик `app/api/order/route.ts`.
 
-## Деплой на Vercel
+## Деплой на Stride
 
-1. Загрузите репозиторий на GitHub и импортируйте его на vercel.com (Framework: Next.js, настройки по умолчанию).
-2. Environment Variables: `NEXT_PUBLIC_SITE_URL` (боевой домен, нужен для canonical/sitemap/OG), при необходимости `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
-3. Подключите домен в Project → Domains.
+Push в `main` запускает общий workflow [Stride Deploy Platform](https://github.com/stride-team/deploy-platform). Он собирает Docker-образ и выкладывает сайт на [alma.stride.kg](https://alma.stride.kg). Адрес для canonical, sitemap и OG задаётся при сборке в `Dockerfile`, поддомен и порт указаны в `.deploy.yml`.
 
 ## Структура
 

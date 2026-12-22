@@ -1,0 +1,6 @@
+enabled: true
+subdomain: alma
+port: 3000
+env:
+  - TELEGRAM_BOT_TOKEN
+  - TELEGRAM_CHAT_ID
